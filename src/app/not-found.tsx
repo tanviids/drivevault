@@ -1,0 +1,2 @@
+import Link from "next/link"; import { ArrowLeft } from "lucide-react";
+export default function NotFound(){return <section className="confirmation"><p className="eyebrow">NOT ON THIS ROAD</p><h1>We can’t find<br/><em>that page.</em></h1><p>The address may have changed or the page may no longer be here.</p><Link className="button-dark" href="/fleet"><ArrowLeft size={15}/> Explore the fleet</Link></section>}

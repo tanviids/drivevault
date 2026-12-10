@@ -1,0 +1,3 @@
+export type VehicleCategory = "SUV" | "Sedan" | "Luxury" | "Hatchback" | "Budget" | "Bike";
+export type Vehicle = { id: string; name: string; category: VehicleCategory; kind: "Car" | "Bike"; price: number; seats: number; transmission: "Automatic" | "Manual"; fuel: "Petrol" | "Diesel" | "Electric"; image: string; location: string; available: boolean; description: string; features: string[] };
+export type Booking = { id: string; vehicleId: string; vehicleName: string; customer: string; email: string; pickup: string; dropoff: string; start: string; end: string; days: number; total: number; status: "Pending" | "Confirmed" | "Active" | "Completed" | "Cancelled"; createdAt: string };
