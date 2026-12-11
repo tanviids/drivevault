@@ -1,2 +1,40 @@
-import Link from "next/link"; import { ArrowDown, ArrowRight, ArrowUpRight, Check, Clock3, ShieldCheck, Sparkles } from "lucide-react"; import { vehicles } from "@/data/vehicles"; import { VehicleCard } from "@/components/vehicles/VehicleCard"; import { SearchPanel } from "@/components/booking/SearchPanel";
-export default function Home(){return <><section className="hero"><div className="hero-image"/><div className="hero-shade"/><div className="hero-content"><p className="eyebrow light-text"><span className="eyebrow-line"/> THE ART OF GETTING THERE</p><h1>Find your<br/><em>next drive.</em></h1><p className="hero-copy">A considered collection of exceptional cars.<br/>Ready when you are.</p><Link className="text-link light-link" href="/fleet">Discover the fleet <ArrowRight size={16}/></Link></div><div className="hero-note"><span>01 / 06</span><span>RANGE ROVER VELAR · MUMBAI</span></div><a className="scroll-cue" href="#search"><ArrowDown size={15}/> SCROLL TO EXPLORE</a></section><section id="search" className="booking-wrap"><div className="section-label"><span>01</span> YOUR JOURNEY STARTS HERE</div><SearchPanel/></section><section className="section featured"><div className="section-heading"><div><p className="eyebrow">A FEW GOOD DRIVES</p><h2>Chosen for<br/><em>the feeling.</em></h2></div><Link className="text-link" href="/fleet">View all vehicles <ArrowUpRight size={17}/></Link></div><div className="vehicle-grid">{vehicles.slice(0,3).map(v=><VehicleCard key={v.id} vehicle={v}/>)}</div></section><section className="categories"><div className="category-copy"><p className="eyebrow light-text">A CAR FOR EVERY KIND OF AWAY</p><h2>What’s the<br/><em>occasion?</em></h2><p>From a quiet city arrival to a long road out of town, choose the drive that feels like yours.</p></div><div className="category-list">{[["01","The long way round","SUV"],["02","Arrive differently","Luxury"],["03","Made for the miles","Sedan"],["04","The everyday, elevated","Hatchback"]].map(([n,title,cat])=><Link href={`/fleet?category=${cat}`} key={n}><span>{n}</span><b>{title}</b><ArrowUpRight size={18}/></Link>)}</div></section><section className="section values"><div className="values-heading"><p className="eyebrow">THE DRIVEVAULT DIFFERENCE</p><h2>Thoughtful from<br/><em>the first mile.</em></h2></div><div className="value-grid"><article><ShieldCheck/><span>01 / CAREFULLY CARED FOR</span><h3>Ready, every time.</h3><p>Every vehicle is inspected, detailed, and prepared before it reaches you.</p></article><article><Clock3/><span>02 / THERE WHEN YOU NEED US</span><h3>People, not processes.</h3><p>A real team, available around the clock to make the details feel easy.</p></article><article><Sparkles/><span>03 / THE DETAILS MATTER</span><h3>More than the keys.</h3><p>Thoughtful handover, transparent pricing, and a car that feels just right.</p></article></div></section><section className="process"><div className="process-image"/><div className="process-content"><p className="eyebrow light-text">SIMPLE, BY DESIGN</p><h2>Three steps<br/>to <em>somewhere.</em></h2><ol><li><span>01</span><div><b>Choose your car</b><p>Find a vehicle that fits the journey.</p></div><Check size={16}/></li><li><span>02</span><div><b>Tell us when</b><p>Pick your dates and a convenient location.</p></div><Check size={16}/></li><li><span>03</span><div><b>Take the keys</b><p>We’ll have everything ready for you.</p></div><Check size={16}/></li></ol><Link className="text-link light-link" href="/fleet">Start exploring <ArrowRight size={16}/></Link></div></section><section className="quote"><p className="eyebrow">A NOTE FROM THE ROAD</p><blockquote>“The car was immaculate, the handover seamless. We just got in and went.”</blockquote><p className="review-source">DEMO REVIEW · CUSTOMER FEEDBACK EXAMPLE</p><div className="review-nav">01 <span/> 03</div></section><section className="contact-band"><div><p className="eyebrow">HERE TO HELP</p><h2>Let’s get you<br/><em>on your way.</em></h2></div><div><p>Questions about the right car, a special request, or a journey you’re planning? We’d love to help.</p><Link className="text-link" href="/contact">Talk to our team <ArrowUpRight size={16}/></Link></div></section></>}
+﻿import Link from "next/link";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { vehicles } from "@/data/vehicles";
+import { VehicleCard } from "@/components/vehicles/VehicleCard";
+import { SearchPanel } from "@/components/booking/SearchPanel";
+import { AnimatedCarScene } from "@/components/layout/AnimatedCarScene";
+import { AnimatedHomeSections } from "@/components/layout/AnimatedHomeSections";
+import { ReviewCarousel } from "@/components/layout/ReviewCarousel";
+
+export default function Home() {
+  return <>
+    <section className="hero">
+      <div className="hero-image"/><div className="hero-shade"/>
+      <div className="hero-content">
+        <p className="eyebrow light-text"><span className="eyebrow-line"/> THE ART OF GETTING THERE</p>
+        <h1>Find your<br/><em>next drive.</em></h1>
+        <p className="hero-copy">A considered collection of exceptional cars.<br/>Ready when you are.</p>
+        <Link className="text-link light-link" href="/fleet">Discover the fleet <ArrowRight size={16}/></Link>
+      </div>
+      <div className="hero-note"><span>01 / 13</span><span>RANGE ROVER VELAR · MUMBAI</span></div>
+      <a className="scroll-cue" href="#search"><ArrowDown size={15}/> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section className="section featured">
+      <div className="section-heading"><div><p className="eyebrow">A FEW GOOD DRIVES</p><h2>Chosen for<br/><em>the feeling.</em></h2></div><Link className="text-link" href="/fleet">View all vehicles <ArrowUpRight size={17}/></Link></div>
+      <div className="vehicle-grid">{vehicles.slice(0, 3).map((vehicle) => <VehicleCard key={vehicle.id} vehicle={vehicle}/>)}</div>
+    </section>
+
+    <section id="search" className="booking-wrap">
+      <div className="section-label"><span>01</span> YOUR JOURNEY STARTS HERE</div>
+      <SearchPanel/>
+    </section>
+
+    <AnimatedHomeSections processImage={<div className="process-image"><AnimatedCarScene/></div>}/>
+
+    <ReviewCarousel/>
+    <section className="contact-band"><div><p className="eyebrow">HERE TO HELP</p><h2>Let’s get you<br/><em>on your way.</em></h2></div><div><p>Questions about the right car, a special request, or a journey you’re planning? We’d love to help.</p><Link className="text-link" href="/contact">Talk to our team <ArrowUpRight size={16}/></Link></div></section>
+  </>;
+}
+

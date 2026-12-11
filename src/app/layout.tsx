@@ -1,3 +1,3 @@
-import type { Metadata } from "next"; import { Suspense } from "react"; import "./styles.css"; import "./typography.css"; import { Header } from "@/components/layout/Header"; import { Footer } from "@/components/layout/Footer";
+import type { Metadata } from "next"; import { Suspense } from "react"; import "./styles.css"; import "./typography.css"; import "./car-scene.css"; import { Header } from "@/components/layout/Header"; import { Footer } from "@/components/layout/Footer";
 export const metadata:Metadata={title:{default:"DRIVEVAULT — Find your next drive",template:"%s | DRIVEVAULT"},description:"Book an everyday car, city scooter, touring bike, or premium vehicle with DRIVEVAULT in India."};
 export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en-IN"><body><Header/><main><Suspense fallback={<div className="route-loading" role="status">Loading your page…</div>}>{children}</Suspense></main><Footer/></body></html>}
